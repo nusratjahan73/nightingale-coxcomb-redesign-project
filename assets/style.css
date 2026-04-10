@@ -1,0 +1,318 @@
+/*                                                          
+   Theme variables
+   Defining reusable colors and sizes so the UI stays consistent
+   Allowing quick restyling by changing values in one place
+                                                             */
+:root{
+  /* Setting global background + card colors */
+  --bg: #f6f8fb;
+  --card: #ffffff;
+
+  /* Setting text colors */
+  --text: #0f172a;
+  --muted: rgba(15, 23, 42, .65);
+  --muted2: rgba(15, 23, 42, .45);
+
+  /* Setting borders + shadows */
+  --border: rgba(15, 23, 42, .10);
+  --shadow: 0 10px 28px rgba(2, 6, 23, 0.08);
+
+  /* Setting consistent rounding */
+  --radius: 16px;
+
+  /* Setting brand accent palette */
+  --brand: #1f4e79;
+  --brandSoft: rgba(31, 78, 121, .10);
+
+  /* Setting chip background (pill-like UI elements) */
+  --chip: rgba(31, 78, 121, .12);
+}
+
+/*                                                          
+   Global reset / normalization
+   - Ensuring padding/border do not change box size calculations
+                                                             */
+*{ box-sizing: border-box; }
+
+/*                                                          
+   Page base styles
+   - Setting background, text, and system font stack
+                                                             */
+html, body{
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+
+  /* Using a clean system font stack for readability */
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+               "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/*                                                          
+   Page wrapper + content container
+   - Centering content and controlling max width for readability
+                                                             */
+.page{
+  /* Keeping full-height layout */
+  min-height: 100vh;
+
+  /* Using responsive padding so layout works across screens */
+  padding: clamp(14px, 2.5vw, 26px);
+}
+
+.container{
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/*                                                          
+   Brand / Title section
+   - Styling the header card area
+                                                             */
+.brand{
+  /* Creating a subtle gradient for visual depth */
+  background: linear-gradient(180deg, #ffffff, rgba(255,255,255,.92));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  /* Padding scales with viewport size */
+  padding: clamp(14px, 2vw, 18px) clamp(14px, 2.2vw, 22px);
+
+  width: 100%;
+}
+
+.title{
+  /* Removing default margins for tighter control */
+  margin: 0;
+
+  /* Responsive type sizing */
+  font-size: clamp(20px, 2.2vw, 30px);
+
+  /* Improving readability */
+  letter-spacing: .2px;
+  line-height: 1.15;
+}
+
+.subtitle{
+  margin: 8px 0 0;
+  color: var(--muted);
+
+  /* Smaller responsive type for subtitle */
+  font-size: clamp(13px, 1.3vw, 15px);
+  line-height: 1.45;
+}
+
+/*                                                          
+   Chip / pill components
+   - Used for "Selected: ..." display and small UI badges
+                                                             */
+.chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  /* Creating pill shape */
+  padding: 7px 10px;
+  border-radius: 999px;
+
+  /* Using brand tint background */
+  background: var(--chip);
+  border: 1px solid rgba(31, 78, 121, .18);
+
+  color: rgba(15, 23, 42, .86);
+  font-size: 13px;
+}
+
+/* Creating the small colored dot inside chips */
+.chip-dot{
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+/*                                                          
+   Divider line
+   - Separating major sections visually
+                                                             */
+.divider{
+  height: 1px;
+  width: 100%;
+  background: var(--border);
+  margin: 14px 0;
+}
+
+/*                                                          
+   Section heading styles
+   - Used in section headers like "Mortality overview"
+                                                             */
+.section-title{
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: rgba(15, 23, 42, .82);
+
+  /* Allowing a right-side element later if needed */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-sub{
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted2);
+}
+
+/*                                                          
+   Grid layout
+   - Used for the two charts (before/after) and comparison row
+                                                             */
+.grid-2{
+  display: grid;
+  gap: 14px;
+
+  /* Auto-fitting two cards, wrapping to one column if needed */
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+}
+
+/*                                                          
+   Card component
+   - Used for charts and content panels
+                                                             */
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  padding: 10px;
+
+  /* Preventing overflow from Plotly charts and images */
+  overflow: hidden;
+}
+
+/* Card header inside chart cards */
+.card-head{
+  padding: 10px 10px 0 10px;
+}
+
+.card-title{
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(15, 23, 42, .86);
+}
+
+.card-note{
+  margin: 6px 0 0 0;
+  font-size: 12.5px;
+  color: var(--muted2);
+}
+
+/*                                                          
+   Hint / instruction box
+   - Used for "Instruction: click any wedge ..."
+                                                             */
+.hint{
+  margin-top: 12px;
+
+  /* Soft brand background to draw attention */
+  background: var(--brandSoft);
+
+  /* Dashed border to make it feel like guidance */
+  border: 1px dashed rgba(31, 78, 121, .25);
+
+  padding: 12px 14px;
+  border-radius: 12px;
+
+  color: rgba(15, 23, 42, .78);
+  font-size: 13.5px;
+}
+
+/*                                                          
+   Selection row
+   - Used for "Selected: [chip]"
+                                                             */
+.selection{
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.selection strong{
+  font-size: 13px;
+  color: rgba(15, 23, 42, .82);
+}
+
+/* Overriding chip style when used in selection row */
+.selection .chip{
+  background: rgba(2, 6, 23, .04);
+  border: 1px solid rgba(2, 6, 23, .10);
+}
+
+/*                                                          
+   Footer note
+                                                             */
+.footer-note{
+  margin-top: 14px;
+  color: var(--muted2);
+  font-size: 12px;
+}
+
+/*                                                          
+   Plotly UI tweaks
+   - Slightly scaling Plotly modebar down so it feels cleaner
+                                                             */
+.js-plotly-plot .plotly .modebar{
+  transform: scale(.92);
+}
+
+/*                                                          
+   Mobile responsiveness
+   - Collapsing grid to 1 column on very small screens
+                                                             */
+@media (max-width: 420px){
+  .grid-2{ grid-template-columns: 1fr; }
+  .card{ padding: 8px; }
+  .brand{ padding: 14px; }
+}
+
+/*                                                          
+   Comparison reveal animation
+   - IMPORTANT: avoids display:none so Plotly renders correctly
+   - Uses max-height + opacity to smoothly hide/reveal the row
+                                                             */
+.comparison-hidden{
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+
+  /* Disabling interaction while hidden */
+  pointer-events: none;
+
+  transform: translateY(-6px);
+
+  /* Animating visibility */
+  transition: opacity .35s ease, transform .35s ease, max-height .35s ease;
+}
+
+.comparison-shown{
+  opacity: 1;
+
+  /* Setting a large max-height so the row can expand */
+  max-height: 2000px;
+
+  overflow: visible;
+  pointer-events: auto;
+
+  transform: translateY(0);
+
+  transition: opacity .35s ease, transform .35s ease, max-height .35s ease;
+}
