@@ -31,6 +31,9 @@ I transformed the original static coxcomb diagram into a fully interactive one u
 3. Open `app.ipynb` in Jupyter Notebook
 4. Run all cells — the interactive dashboard will be generated
 
+## Watch Demo Output
+[Click Here](https://drive.google.com/file/d/1XBO3575Sa-MaLKMFXhLLzOOChxCLwxqJ/view)
+
 ## Repository Structure
 
 ```
